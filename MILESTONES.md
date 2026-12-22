@@ -78,3 +78,30 @@ Nelson-Siegel-Svensson fit.
 - Zero buckets add up to the parallel DV01; the Jacobian and bump-and-rebuild agree.
 
 **Show:** a table of what the wrong curve costs on five positions of your choice.
+
+## M7: what moves the curve
+
+**Write:** daily changes in basis points, PCA by eigen-decomposition of the covariance matrix.
+Download the real history first: `python scripts/get_history.py`.
+
+**Done when**
+- Loadings are orthonormal, variances sum to the total, and the result matches statsmodels.
+- On simulated data with three known factors you get the same three back, signs included.
+- On the real history PC1 is a level, PC2 changes sign once and PC3 twice.
+
+**Show:** the variance shares for the whole period and for three sub-periods; the three loadings on
+one chart.
+
+## M8: hedge a 7y swap with 2y, 5y and 10y
+
+**Write:** a vectorised par bootstrap, swap PV, key-rate DV01, the hedge solver, and a walk-forward
+test of DV01, key-rate, PCA and regression hedges.
+
+**Done when**
+- Key rates sum to the parallel DV01, and a hedge zeroes every exposure it targets.
+- A DV01 hedge fails on a steepening and the key-rate hedge does not.
+- In a world with exactly three factors the three-factor hedge is near perfect.
+- Changing the future does not change today's hedge. This is the test that matters most.
+
+**Show:** residual P&L out of sample for each hedge, by year; the hedge notionals over time; one
+paragraph on the worst period and why it happened.

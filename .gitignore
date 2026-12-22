@@ -9,3 +9,5 @@ __pycache__/
 dist/
 .env
 pack/
+# downloaded with scripts/get_history.py
+data/history/
