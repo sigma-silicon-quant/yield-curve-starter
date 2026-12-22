@@ -1,0 +1,24 @@
+name: CI
+
+# Only tests for the milestones listed in [tool.ycurve] completed_milestones are run, so the
+# template is green from the start and stays honest as you go.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests
+      - run: black --check src tests
+      - run: mypy src
+      - run: pytest -q -m "not pending"

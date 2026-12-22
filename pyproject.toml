@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ycurve"
+version = "0.1.0"
+description = "Yield curve construction: OIS bootstrap, interpolation, multi-curve and CSA discounting, Treasury curves, and which curve to use for what"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+reports = ["matplotlib>=3.8"]
+validation = ["QuantLib>=1.33"]
+dev = [
+    "pytest>=8.0",
+    "mypy>=1.10",
+    "ruff>=0.5",
+    "black>=24.0",
+    "matplotlib>=3.8",
+    "types-PyYAML>=6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ycurve = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "pending: milestone not completed yet (see [tool.ycurve])",
+    "slow: long-running test (deselect with -m 'not slow')",
+    "m1: Milestone 1 - conventions and the curve object",
+    "m2: Milestone 2 - SOFR OIS and futures bootstrap",
+    "m3: Milestone 3 - interpolation",
+    "m4: Milestone 4 - multi-curve and collateral",
+    "m5: Milestone 5 - Treasury curve and Nelson-Siegel-Svensson",
+    "m6: Milestone 6 - curve selection and risk",
+]
+
+[tool.ycurve]
+# add "m1", "m2", ... as you finish them; CI then holds you to them
+completed_milestones = []
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["ycurve"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "matplotlib.*", "QuantLib.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["F401"]  # stubs leave imports unused; remove this line when you finish
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]

@@ -1,0 +1,51 @@
+# Market snapshot used by every script and test.
+as_of: 2026-12-18
+
+# REAL DATA. Federal Reserve H.15 Treasury constant-maturity par yields, percent, 18 Dec 2026.
+# Series DGS1MO, DGS3MO, ... DGS30 from FRED (US government work, public domain).
+treasury_par:
+  - [0.0833333333, 4.31]
+  - [0.25, 4.42]
+  - [0.5, 4.61]
+  - [1, 4.74]
+  - [2, 4.81]
+  - [3, 4.82]
+  - [5, 4.82]
+  - [7, 4.88]
+  - [10, 4.98]
+  - [20, 5.41]
+  - [30, 5.37]
+
+# ILLUSTRATIVE QUOTES from here down. Swap, futures and basis quotes are licensed data, so these
+# are made-up levels, chosen to be plausible next to the published overnight rates. Do not trade
+# on them and do not present them as market history.
+usd_sofr:
+  overnight: 4.18
+  ois_short: {1W: 4.185, 1M: 4.20, 3M: 4.27}
+  # SR3 contract: [year, month the reference quarter starts, price]
+  futures: [[2027, 3, 95.545], [2027, 6, 95.425], [2027, 9, 95.375], [2027, 12, 95.365]]
+  futures_vol_bp: 90      # Ho-Lee normal vol for the convexity adjustment
+  ois_long: {2Y: 4.60, 3Y: 4.59, 4Y: 4.56, 5Y: 4.54, 7Y: 4.55, 10Y: 4.60, 12Y: 4.64,
+             15Y: 4.68, 20Y: 4.67, 25Y: 4.61, 30Y: 4.54}
+
+eur_estr:
+  overnight: 2.45
+  ois: {1W: 2.45, 1M: 2.45, 3M: 2.46, 6M: 2.48, 1Y: 2.52, 2Y: 2.58, 3Y: 2.63, 4Y: 2.68,
+        5Y: 2.72, 7Y: 2.82, 10Y: 2.95, 12Y: 3.01, 15Y: 3.07, 20Y: 3.09, 30Y: 3.02}
+
+eur_euribor6m:
+  fixing: 2.60
+  swaps: {1Y: 2.66, 2Y: 2.72, 3Y: 2.77, 4Y: 2.82, 5Y: 2.865, 7Y: 2.965, 10Y: 3.09, 12Y: 3.15,
+          15Y: 3.20, 20Y: 3.225, 30Y: 3.15}
+
+# ESTR + spread vs SOFR flat, bp on the EUR leg
+eurusd_basis_bp: {1Y: -5, 2Y: -9, 3Y: -11, 5Y: -14, 7Y: -17, 10Y: -20, 15Y: -23, 20Y: -25, 30Y: -27}
+
+inr_mibor:
+  overnight: 5.40
+  ois: {1M: 5.42, 3M: 5.46, 6M: 5.60, 1Y: 5.88, 2Y: 6.08, 3Y: 6.18, 4Y: 6.26, 5Y: 6.34,
+        7Y: 6.44, 10Y: 6.55}
+
+# Spreads over SOFR zeros, bp (continuous): a bank's own term funding, and AA corporate bonds
+bank_funding_spread_bp: {1: 35, 3: 60, 5: 80, 10: 110, 30: 130}
+aa_corporate_spread_bp: {1: 65, 3: 80, 5: 90, 10: 115, 30: 140}
