@@ -45,5 +45,5 @@ MIT. What you build is yours.
 
 ---
 
-*Want the full build pack: a detailed guide to each milestone, a chapter on which curve to use for
+*A Tailwise Risk project. Want the full build pack: a detailed guide to each milestone, a chapter on which curve to use for
 what, 25 interview questions with model answers, and common mistakes? → <TOPMATE_LINK>*
