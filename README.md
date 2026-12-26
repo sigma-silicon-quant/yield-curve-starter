@@ -46,4 +46,4 @@ MIT. What you build is yours.
 ---
 
 *A Tailwise Risk project. Want the full build pack: a detailed guide to each milestone, a chapter on which curve to use for
-what, 25 interview questions with model answers, and common mistakes? → <TOPMATE_LINK>*
+what, 25 interview questions with model answers, and common mistakes? → [Get the Build Pack](https://topmate.io/darshan_ahire)*
